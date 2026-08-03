@@ -30,31 +30,3 @@ const Student = mongoose.model(
     studentSchema
 );
 export default Student;
-
-
-
-
-
-
-
-
-
-
-/* 
-const students = [
-        {
-            studentId: "ST001",
-            name: "Rahul",
-            age: 20,
-            department: "CSE"
-        },
-        {
-            studentId: "ST002",
-            name: "Priya",
-            age: 21,
-            department: "ECE"
-        }
-    ];
-
-export default students; 
-*/

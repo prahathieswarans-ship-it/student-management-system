@@ -1,8 +1,5 @@
 import Student from "../models/studentModel.js";
 
-
-
-
 export const getAllStudents = async (req, res) => {
     
     try {
@@ -30,6 +27,7 @@ export const getAllStudents = async (req, res) => {
 
 };
 
+
 export const getStudentById = async (req,res) => {
     try {
         const { studentId } = req.params;
@@ -53,6 +51,7 @@ export const getStudentById = async (req,res) => {
         });
     }
 }
+
 
 export const createStudent = async (req,res) => {
     try {
@@ -93,6 +92,8 @@ export const createStudent = async (req,res) => {
         });
     }
 };
+
+
 export const updateStudent = async (req,res) => {
     try {
         const {studentId} = req.params;
@@ -158,43 +159,7 @@ export const updateStudent = async (req,res) => {
     }
 }
 
-/* export const updateStudent = (req,res) => {
-    const {studentId} = req.params;
 
-    const student = students.find(
-        s => s.studentId === studentId
-    );
-
-    if (!student){
-        return res.status(404).json({
-            success: false,
-            message: "Student not found"
-        });
-    }
-
-    const {
-        name,
-        age,
-        department
-    } = req.body;
-
-
-    if (!name || !age || !department){
-        return res.status(400).json({
-            success: false,
-            message: "All fields are required"
-        });
-    }
-    student.name = name;
-    student.age = age;
-    student.department = department;
-    return res.status(200).json({
-        success: true,
-        message: "Student updated successfully",
-        data: student
-    });
-}
- */
 export const deleteStudent = async (req, res) => {
     try {
         const { studentId } = req.params;
@@ -223,24 +188,3 @@ export const deleteStudent = async (req, res) => {
     }
 };
 
-/* export const deleteStudent = (req,res) => {
-    const studentId = req.params.studentId;
-
-    const index = students.findIndex(
-        s => s.studentId === studentId
-    );
-
-    if (index === -1){
-        return res.status(404).json({
-            success:false,
-            message : "Student not found"
-        });
-    }
-    
-    students.splice(index,1);
-
-    return res.status(200).json({
-        success:true,
-        message:"Student deleted successfully"
-    });
-} */
