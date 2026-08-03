@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 
 import connectDB from "./config/db.js";
 import studentRoutes from "./routes/studentRoutes.js";
+import { logger } from "./middleware/logger.js";
 
 dotenv.config();
 
@@ -10,6 +11,7 @@ const app = express();
 
 const PORT = process.env.PORT || 5000;
 
+app.use(logger);
 app.use(express.json());
 
 
