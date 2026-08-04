@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 
 import connectDB from "./config/db.js";
 import studentRoutes from "./routes/studentRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 import { logger } from "./middleware/logger.js";
 
 dotenv.config();
@@ -13,6 +14,7 @@ const PORT = process.env.PORT || 5000;
 
 app.use(logger);
 app.use(express.json());
+app.use("/api/auth", authRoutes);
 
 
 app.get("/", (req, res) => {

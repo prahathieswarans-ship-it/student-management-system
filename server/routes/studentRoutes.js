@@ -5,25 +5,25 @@ import {
     createStudent,
     updateStudent,
     deleteStudent
-
 } from "../controllers/studentController.js";
-
-import students from "../models/studentModel.js";
 
 import {validateStudent} from "../middleware/validateStudent.js";
 
+import {authMiddleware} from "../middleware/authMiddleware.js";
+
+
 const router = express.Router();
 
-router.get("/students", getAllStudents);
+router.get("/students",authMiddleware,getAllStudents);
 
-router.get("/students/:studentId",getStudentById);
+router.get("/students/:studentId",authMiddleware,getStudentById);
 
-router.post("/students", validateStudent, createStudent);
+router.post("/students",authMiddleware,validateStudent, createStudent);
 
-router.put("/students/:studentId",updateStudent);
+router.put("/students/:studentId",authMiddleware,updateStudent);
 
 
-router.delete("/students/:studentId",deleteStudent);
+router.delete("/students/:studentId",authMiddleware,deleteStudent);
 
 export default router;
 
