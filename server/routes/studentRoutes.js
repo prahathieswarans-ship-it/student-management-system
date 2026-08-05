@@ -23,7 +23,7 @@ router.post("/students",authMiddleware,validateStudent, createStudent);
 router.put("/students/:studentId",authMiddleware,updateStudent);
 
 
-router.delete("/students/:studentId",authMiddleware,deleteStudent);
+router.delete("/students/:studentId",authMiddleware,authorizeRoles("admin"),deleteStudent);
 
 export default router;
 
