@@ -11,6 +11,7 @@ import {validateStudent} from "../middleware/validateStudent.js";
 
 import {authMiddleware} from "../middleware/authMiddleware.js";
 
+import {authorizeRoles} from "../middleware/authorizeRoles.js";
 
 const router = express.Router();
 
