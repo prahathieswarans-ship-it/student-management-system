@@ -1,10 +1,19 @@
 import User from "../models/userModel.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-export const registerUser = async (req, res) => {
-    const {name, email, password} = req.body;
+export const registerUser = async (req, res,next) => {
     try {
-        const existingUser = await User.findOne({email});
+        const { name, email, password } = req.body || {};
+        if (typeof name !== "string" || !name.trim() ||
+            typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+            typeof password !== "string" || password.length < 8 || Buffer.byteLength(password, "utf8") > 72) {
+            return res.status(400).json({
+                success: false,
+                message: "Name, a valid email, and a password between 8 and 72 bytes are required"
+            });
+        }
+        const normalizedEmail = email.trim().toLowerCase();
+        const existingUser = await User.findOne({ email: normalizedEmail });
         if (existingUser) {
             return res.status(409).json({
                 success: false,
@@ -14,8 +23,8 @@ export const registerUser = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, 10);
         
         const newUser = await User.create({
-            name,
-            email,
+            name: name.trim(),
+            email: normalizedEmail,
             password: hashedPassword
         });
         res.status(201).json({
@@ -29,19 +38,21 @@ export const registerUser = async (req, res) => {
             }
         });
 
-    }catch (error) {
-        console.error(error);
-        res.status(500).json({
-            success: false,
-            message: "Internal Server Error"
-        });
+    } catch (error) {
+        next(error);
     }
 };
 
-export const loginUser = async (req, res) => {
+export const loginUser = async (req, res, next) => {
     try {
-        const {email, password} = req.body;
-        const user = await User.findOne({email});
+        const { email, password } = req.body || {};
+        if (typeof email !== "string" || typeof password !== "string") {
+            return res.status(400).json({
+                success: false,
+                message: "Email and password are required"
+            });
+        }
+        const user = await User.findOne({ email: email.trim().toLowerCase() });
         if (!user) {
             return res.status(401).json({
                 success: false,
@@ -56,6 +67,9 @@ export const loginUser = async (req, res) => {
                 success: false,
                 message: "Invalid email or password"
             });
+        }
+        if (!process.env.JWT_SECRET) {
+            throw new Error("JWT_SECRET is required");
         }
         const token = jwt.sign(
             { userId: user._id, role: user.role },
@@ -77,11 +91,7 @@ export const loginUser = async (req, res) => {
 
 
 
-    }catch (error) {
-        console.error(error);
-        res.status(500).json({
-            success: false,
-            message: "Internal Server Error"
-        });
+    } catch (error) {
+        return next(error);
     }
-}
+};

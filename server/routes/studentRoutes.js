@@ -21,7 +21,7 @@ router.get("/students/:studentId",authMiddleware,getStudentById);
 
 router.post("/students",authMiddleware,validateStudent, createStudent);
 
-router.put("/students/:studentId",authMiddleware,updateStudent);
+router.put("/students/:studentId",authMiddleware,validateStudent,updateStudent);
 
 
 router.delete("/students/:studentId",authMiddleware,authorizeRoles("admin"),deleteStudent);

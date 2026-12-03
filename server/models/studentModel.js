@@ -5,12 +5,14 @@ const studentSchema = new mongoose.Schema({
         type: String,
         required: true,
         unique: true,
-        trim: true
+        trim: true,
+        maxlength: 40
     },
     name:{
         type:String,
         required:true,
-        trim:true
+        trim:true,
+        maxlength: 100
     },
     age:{
         type:Number,
@@ -21,7 +23,8 @@ const studentSchema = new mongoose.Schema({
     department:{
         type:String,
         required:true,
-        trim:true
+        trim:true,
+        maxlength: 100
     }
 });
 

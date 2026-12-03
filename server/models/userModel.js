@@ -3,12 +3,15 @@ import mongoose from 'mongoose';
 const userSchema = new mongoose.Schema({
     name:{
         type: String,
-        required: true
+        required: true,
+        trim: true,
+        maxlength: 100
     },
     email:{
         type: String,
         required: true,
         unique: true,
+        trim: true,
         lowercase: true,
     },
     password:{
@@ -17,7 +20,8 @@ const userSchema = new mongoose.Schema({
     },
     role:{
         type: String,
-        default: 'student'
+        enum: ["admin", "student"],
+        default: "student"
     }
 });
 

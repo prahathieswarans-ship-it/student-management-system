@@ -1,34 +1,17 @@
 import Student from "../models/studentModel.js";
 
-export const getAllStudents = async (req, res) => {
-    
+export const getAllStudents = async (req, res, next) => {
     try {
         const department = req.query.department;
-        
-        if (department) {
-    
-            const students = await Student.find({
-                department
-            });
-    
-            return res.json(students);
-        
-        }
-        const students = await Student.find();
-    
-        return res.json(students);
+        const filter = department ? { department } : {};
+        const students = await Student.find(filter).sort({ name: 1 });
+        return res.status(200).json({ success: true, data: students });
     } catch (error) {
-        console.error(error);
-        return res.status(500).json({
-            success:false,
-            message:"Internal Server Error"
-        });
+        return next(error);
     }
-
 };
 
-
-export const getStudentById = async (req,res) => {
+export const getStudentById = async (req, res, next) => {
     try {
         const { studentId } = req.params;
         const student = await Student.findOne({studentId});
@@ -44,16 +27,11 @@ export const getStudentById = async (req,res) => {
             data:student
         });
     } catch (error) {
-        console.error(error);
-        return res.status(500).json({
-            success:false,
-            message:"Internal Server Error"
-        });
+        return next(error);
     }
 }
 
-
-export const createStudent = async (req,res) => {
+export const createStudent = async (req, res, next) => {
     try {
         const {
             studentId,
@@ -71,30 +49,12 @@ export const createStudent = async (req,res) => {
             success:true,
             data:student
         });
-    }catch (error){
-
-        console.error(error);
-        if (error.name === "ValidationError") {
-            return res.status(400).json({
-                success:false,
-                message:"Invalid Student Data"
-            });
-        }
-        if (error.code === 11000){
-            return res.status(409).json({
-                success:false,
-                message: "Student ID already exists"
-            })
-        }
-        return res.status(500).json({
-            success: false,
-            message: "Internal Server Error"
-        });
+    } catch (error) {
+        return next(error);
     }
 };
 
-
-export const updateStudent = async (req,res) => {
+export const updateStudent = async (req, res, next) => {
     try {
         const {studentId} = req.params;
         
@@ -132,35 +92,13 @@ export const updateStudent = async (req,res) => {
             message: "Student updated successfully",
             data: student
         });
-
-
-
     } catch (error) {
-        console.error(error);
-
-        if (error.name === "ValidationError") {
-            return res.status(400).json({
-                success: false,
-                message: "Invalid Student Data"
-            });
-        }
-
-        if (error.code === 11000) {
-            return res.status(409).json({
-                success: false,
-                message: "Student ID already exists"
-            });
-        }
-
-        return res.status(500).json({
-            success: false,
-            message: "Internal Server Error"
-        });
+        return next(error);
     }
 }
 
 
-export const deleteStudent = async (req, res) => {
+export const deleteStudent = async (req, res, next) => {
     try {
         const { studentId } = req.params;
         const student = await Student.findOneAndDelete({ studentId });
@@ -176,15 +114,8 @@ export const deleteStudent = async (req, res) => {
             message: "Student deleted successfully",
             data:student
         });
-
-
-
     } catch (error) {
-        console.error(error);
-        return res.status(500).json({
-            success: false,
-            message: "Internal Server Error"
-        })
+        return next(error);
     }
 };
 

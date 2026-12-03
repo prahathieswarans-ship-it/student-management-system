@@ -16,9 +16,18 @@ export const authMiddleware = (req, res, next) => {
         message: "Invalid authorization format"
     });
 }
-    const jwtToken = token.split(' ')[1];
+    const jwtToken = token.slice("Bearer ".length).trim();
+    if (!jwtToken) {
+        return res.status(401).json({
+            success: false,
+            message: "Invalid authorization format"
+        });
+    }
 
-    try {    
+    try {
+        if (!process.env.JWT_SECRET) {
+            throw new Error("JWT_SECRET is not configured");
+        }
         const decoded = jwt.verify(
             jwtToken, 
             process.env.JWT_SECRET
@@ -26,7 +35,6 @@ export const authMiddleware = (req, res, next) => {
         req.user = decoded;
         next();
     } catch (error) {
-        console.error(error);
         return res.status(401).json({
             success: false,
             message: "Invalid or expired token"
